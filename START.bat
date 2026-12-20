@@ -1,3 +1,4 @@
+
 @echo off
 REM CareBridge Project Startup Script
 
@@ -23,28 +24,57 @@ if not exist ml-service (
     exit /b 1
 )
 
-echo Starting services in new terminals...
+REM ========================================
+REM Kill existing processes on required ports
+REM ========================================
+
+echo Checking and freeing required ports...
+
+for %%P in (8000 8080 5173) do (
+    echo Checking port %%P...
+
+    for /f "tokens=5" %%A in ('netstat -ano -p tcp ^| findstr /R /C:":%%P .*LISTENING"') do (
+        if not "%%A"=="0" (
+            if not "%%A"=="4" (
+                echo Killing process PID %%A on port %%P...
+                taskkill /F /PID %%A
+            )
+        )
+    )
+)
+
+echo.
+echo Ports checked. Starting services...
 echo.
 
-echo 1. Starting ML Service (Port 8001)...
-start cmd /k "cd ml-service && python main.py"
-timeout /t 3 /nobreak
+REM ========================================
+REM Start services
+REM ========================================
 
-echo 2. Starting Backend Service (Port 8081)...
-start cmd /k "cd carebridge-backend && .\mvnw spring-boot:run"
-timeout /t 5 /nobreak
+echo 1. Starting ML Service (Port 8000)...
 
-echo 3. Starting Frontend Service (Port 3000)...
-start cmd /k "cd carebridge-frontend && npm run dev"
+start "CareBridge ML" cmd /k "cd /d "%~dp0ml-service" && venv\Scripts\python.exe main.py"
+
+timeout /t 3 /nobreak >nul
+
+echo 2. Starting Backend Service (Port 8080)...
+
+start "CareBridge Backend" cmd /k "cd /d "%~dp0carebridge-backend" && .\mvnw.cmd spring-boot:run"
+
+timeout /t 5 /nobreak >nul
+
+echo 3. Starting Frontend Service (Port 5173)...
+
+start "CareBridge Frontend" cmd /k "cd /d "%~dp0carebridge-frontend" && npm run dev"
 
 echo.
 echo ========================================
 echo Services are starting in new windows...
 echo ========================================
 echo.
-echo Frontend:  http://localhost:3000
-echo Backend:   http://localhost:8081
-echo ML Service: http://localhost:8001
+echo Frontend:  http://localhost:5173
+echo Backend:   http://localhost:8080
+echo ML Service: http://localhost:8000
 echo.
 echo Close any terminal to stop that service.
 echo.

@@ -4,10 +4,14 @@ import axios from "axios";
 
 const API_BASE = import.meta.env.VITE_API_BASE_URL || "http://localhost:8080";
 import { Button } from "@/components/ui/button";
+<<<<<<< Updated upstream
 import { Card, CardContent } from "@/components/ui/card";
 import { useAppointmentSocket } from "@/hooks/useAppointmentSocket";
 import { useCountdown } from "@/hooks/useCountdown";
 import { NotificationBell } from "@/components/NotificationBell";
+=======
+import { createOpenStreetMapDirectionsUrl } from "@/lib/maps";
+>>>>>>> Stashed changes
 
 interface Appointment {
   id: number | string;
@@ -36,6 +40,14 @@ interface LatLng {
   lng: number;
 }
 
+<<<<<<< Updated upstream
+=======
+const patientLocation: LatLng = {
+  lat: 40.73061,
+  lng: -73.935242,
+};
+
+>>>>>>> Stashed changes
 const hospitalLocationMap: Record<
   string,
   { coords: LatLng; name: string; address: string }
@@ -204,6 +216,7 @@ function PatientAppointments() {
     navigate("/");
   };
 
+<<<<<<< Updated upstream
   const getStatusBadge = (status: string) => {
     const s = status.toUpperCase();
     switch (s) {
@@ -223,6 +236,14 @@ function PatientAppointments() {
         return "text-slate-300 bg-slate-500/10 border border-slate-500/30";
     }
   };
+=======
+  const appointmentCards = useMemo(
+    () =>
+      appointments.map((apt) => {
+        const hospital = getHospitalLocation(apt.hospitalEmail);
+        const distanceKm = calculateDistanceKm(patientLocation, hospital.coords);
+        const mapUrl = createOpenStreetMapDirectionsUrl([patientLocation, hospital.coords]);
+>>>>>>> Stashed changes
 
   const filteredAppointments = appointments.filter(apt => {
     const aptStatus = (apt.status || "PENDING").toUpperCase();
@@ -238,8 +259,76 @@ function PatientAppointments() {
       (hospital.name && hospital.name.toLowerCase().includes(searchString)) ||
       (apt.reasonForVisit && apt.reasonForVisit.toLowerCase().includes(searchString));
 
+<<<<<<< Updated upstream
     return matchesStatus && matchesSearch;
   });
+=======
+                <div className="overflow-hidden rounded-3xl border border-slate-700/80 bg-slate-900/80">
+                  <img
+                    src={getDiseaseImage(apt.disease)}
+                    alt={apt.disease}
+                    className="h-56 w-full object-cover transition duration-500 hover:scale-105"
+                  />
+                </div>
+
+                <div className="grid gap-3 sm:grid-cols-2">
+                  <div className="rounded-3xl border border-slate-700/80 bg-slate-900/80 p-4">
+                    <p className="text-sm text-slate-400">Provider</p>
+                    <p className="text-white font-semibold">{apt.therapistName || "CareBridge Specialist"}</p>
+                    <p className="text-sm text-slate-400">{apt.therapistEmail || apt.hospitalEmail}</p>
+                  </div>
+                  <div className="rounded-3xl border border-slate-700/80 bg-slate-900/80 p-4">
+                    <p className="text-sm text-slate-400">Status</p>
+                    <p
+                      className={`inline-flex rounded-full px-3 py-1 text-sm font-semibold ${
+                        apt.status === "accepted"
+                          ? "bg-emerald-500/15 text-emerald-300"
+                          : apt.status === "rejected"
+                          ? "bg-rose-500/15 text-rose-300"
+                          : "bg-yellow-500/15 text-yellow-300"
+                      }`}
+                    >
+                      {apt.status.toUpperCase()}
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <div className="space-y-4">
+                <div className="rounded-3xl border border-slate-700/80 bg-slate-900/80 p-4">
+                  <p className="text-sm uppercase tracking-[0.2em] text-slate-500">Route directions</p>
+                  <div className="mt-4 flex h-72 flex-col items-center justify-center gap-4 rounded-3xl bg-slate-950 p-6 text-center text-slate-300">
+                    <p className="text-lg font-semibold">Directions to {hospital.name}</p>
+                    <p className="text-sm text-slate-400">
+                      OpenStreetMap directions are available without a Google Maps API key.
+                    </p>
+                    <a
+                      href={mapUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="rounded-xl bg-cyan-600 px-4 py-2 font-semibold text-white hover:bg-cyan-500"
+                    >
+                      Open route in OpenStreetMap
+                    </a>
+                  </div>
+                </div>
+
+                <div className="rounded-3xl border border-slate-700/80 bg-slate-900/80 p-5">
+                  <p className="text-sm uppercase tracking-[0.2em] text-slate-500">Quick notes</p>
+                  <ul className="mt-3 space-y-2 text-slate-300">
+                    <li>• Route directions open in OpenStreetMap.</li>
+                    <li>• Distance is calculated with a geo formula for fast previews.</li>
+                    <li>• Disease image updates based on your appointment condition.</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        );
+      }),
+    [appointments]
+  );
+>>>>>>> Stashed changes
 
   if (loading) {
     return (
@@ -255,8 +344,13 @@ function PatientAppointments() {
       <div className="sticky top-0 z-40 bg-slate-950/80 backdrop-blur-md border-b border-slate-800 py-4 mb-8 -mx-4 px-4 md:-mx-8 md:px-8">
         <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
           <div>
+<<<<<<< Updated upstream
             <p className="text-xs uppercase tracking-[0.3em] text-cyan-400">CareBridge Dashboard</p>
             <h1 className="text-3xl font-bold text-white mt-1">Appointment History & Lifecycle</h1>
+=======
+            <p className="text-sm uppercase tracking-[0.3em] text-cyan-300">CareBridge Navigator</p>
+            <h1 className="mt-2 text-4xl font-semibold text-white">Your appointments and route directions</h1>
+>>>>>>> Stashed changes
           </div>
           <div className="flex gap-3 items-center">
             <NotificationBell liveEvent={lastEvent} />
@@ -281,6 +375,7 @@ function PatientAppointments() {
         <Card className="bg-slate-900/60 border border-slate-800 p-6 rounded-3xl backdrop-blur-xl">
           <div className="grid gap-6 md:grid-cols-[1.5fr_1fr] items-end">
             <div>
+<<<<<<< Updated upstream
               <label htmlFor="search" className="block text-sm font-semibold text-slate-300 mb-2">
                 🔍 Search Appointments
               </label>
@@ -308,6 +403,18 @@ function PatientAppointments() {
                   {statusVal}
                 </button>
               ))}
+=======
+              <h2 className="text-3xl font-semibold text-white">Smart appointments with maps</h2>
+              <p className="mt-4 max-w-2xl text-slate-400">
+                See the estimated travel distance to your hospital, open directions in OpenStreetMap, and explore disease information.
+              </p>
+            </div>
+            <div className="rounded-3xl border border-slate-700/80 bg-slate-900/80 p-6">
+              <p className="text-sm uppercase tracking-[0.2em] text-cyan-300">Free map data</p>
+              <p className="mt-3 text-slate-300">
+                Location selection and directions use OpenStreetMap. No Google Maps key or billing account is required.
+              </p>
+>>>>>>> Stashed changes
             </div>
           </div>
         </Card>

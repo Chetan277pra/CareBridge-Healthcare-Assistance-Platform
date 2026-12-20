@@ -79,8 +79,14 @@ function Login() {
 
       const destination = actualRole === "THERAPIST" ? "/therapist-dashboard" : actualRole === "HOSPITAL" ? "/hospital-dashboard" : "/dashboard";
       navigate(destination);
-    } catch (err: any) {
-      const errorMsg = err.response?.data?.message || "Login failed!";
+    } catch (err: unknown) {
+      const errorMsg = axios.isAxiosError(err)
+        ? err.response?.status === 401
+          ? "Incorrect email or password. Please check your credentials and try again."
+          : err.response
+            ? "Unable to log in right now. Please try again."
+            : "Unable to connect to the server. Check your connection and try again."
+        : "Unable to log in right now. Please try again.";
       setError(errorMsg);
     } finally {
       setLoading(false);
@@ -189,12 +195,12 @@ function Login() {
             <ArrowLeft className="w-4 h-4" /> Back to home
           </Link>
 
-          <h1 className="font-heading text-2xl font-bold mb-2">Log In</h1>
+          <h1 className="font-heading text-2xl font-bold mb-2 text-foreground">Log In</h1>
           <p className="text-muted-foreground text-sm mb-8">Enter your credentials to continue</p>
 
           <div className="space-y-4">
             {error && (
-              <div className="rounded-2xl bg-red-500/20 border border-red-500/50 p-4 text-sm text-red-200 font-medium">
+              <div role="alert" className="rounded-2xl bg-red-50 border border-red-300 p-4 text-sm text-red-800 font-medium">
                 {error}
               </div>
             )}
@@ -223,13 +229,13 @@ function Login() {
             {/* Email */}
             <div className="space-y-2">
               <Label htmlFor="email">Email</Label>
-              <Input id="email" type="email" placeholder="you@example.com" value={email} onChange={(e: ChangeEvent<HTMLInputElement>) => setEmail(e.target.value)} onKeyPress={handleKeyPress} />
+              <Input id="email" type="email" placeholder="you@example.com" value={email} onChange={(e: ChangeEvent<HTMLInputElement>) => { setEmail(e.target.value); setError(""); }} onKeyPress={handleKeyPress} />
             </div>
 
             {/* Password */}
             <div className="space-y-2">
               <Label htmlFor="password">Password</Label>
-              <Input id="password" type="password" placeholder="••••••••" value={password} onChange={(e: ChangeEvent<HTMLInputElement>) => setPassword(e.target.value)} onKeyPress={handleKeyPress} />
+              <Input id="password" type="password" placeholder="••••••••" value={password} onChange={(e: ChangeEvent<HTMLInputElement>) => { setPassword(e.target.value); setError(""); }} onKeyPress={handleKeyPress} />
             </div>
 
             <Button type="button" onClick={handleLogin} disabled={loading} variant="hero" className="w-full" size="lg">

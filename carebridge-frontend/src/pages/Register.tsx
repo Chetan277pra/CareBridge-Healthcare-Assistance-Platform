@@ -64,7 +64,6 @@ function Register() {
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
-  const googleMapsKey = import.meta.env.VITE_GOOGLE_MAPS_API_KEY;
 
   const currentRole = roles.find(r => r.value === role);
   const needsDisease = role !== "PATIENT";
@@ -294,8 +293,8 @@ function Register() {
                 </div>
               </div>
               <LocationPicker
-                apiKey={googleMapsKey}
                 label="Select your current location"
+                appearance="dark"
                 query={locationQuery}
                 latitude={latitude}
                 longitude={longitude}

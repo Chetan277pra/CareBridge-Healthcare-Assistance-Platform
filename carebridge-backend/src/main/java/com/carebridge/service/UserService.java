@@ -11,9 +11,11 @@ import com.carebridge.repository.TherapistRepository;
 import com.carebridge.repository.UserRepository;
 import com.carebridge.security.JwtUtil;
 import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.util.StringUtils;
+import org.springframework.web.server.ResponseStatusException;
 
 import java.time.LocalDateTime;
 import java.util.List;
@@ -62,14 +64,14 @@ public class UserService {
         // 🔹 Find user by email
         User user = userRepository.findByEmail(request.getEmail())
                 .orElseThrow(() ->
-                        new RuntimeException("Invalid email or password"));
+                        new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Invalid email or password"));
 
         // 🔹 Match password (bcrypt)
         if (!passwordEncoder.matches(
                 request.getPassword(),
                 user.getPasswordHash())) {
 
-            throw new RuntimeException("Invalid email or password");
+            throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Invalid email or password");
         }
 
         // 🔹 Generate JWT token

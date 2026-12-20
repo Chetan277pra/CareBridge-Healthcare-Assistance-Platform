@@ -23,18 +23,9 @@ public class JwtUtil {
         return Keys.hmacShaKeyFor(SECRET.getBytes());
     }
 
-    //  Generate JWT with role claim
-    public String generateToken(String username, String role) {
-        return Jwts.builder()
-                .subject(username) // 👈 who is the user
-                .claim("role", role) // 👈 user's role
-                .issuedAt(new Date())
-                .expiration(new Date(System.currentTimeMillis() + JWT_EXPIRATION))
-                .signWith(getSigningKey())
-                .compact();
-    }
-
-    //  Generate JWT
+    // ==============================
+    // ✅ Generate JWT
+    // ==============================
     public String generateToken(String username) {
         return Jwts.builder()
                 .subject(username) // 👈 who is the user

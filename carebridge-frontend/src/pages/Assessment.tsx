@@ -333,7 +333,6 @@ function Assessment() {
                 <p className="mt-2 text-slate-200">Choose your current location so CareBridge can recommend the closest hospital.</p>
                 <div className="mt-6">
                   <LocationPicker
-                    apiKey={import.meta.env.VITE_GOOGLE_MAPS_API_KEY}
                     label="Current position"
                     query={formData.locationQuery}
                     latitude={formData.latitude}
