@@ -6,13 +6,9 @@ import axios from "axios";
 const API_BASE = import.meta.env.VITE_API_BASE_URL || "http://localhost:8080";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-<<<<<<< Updated upstream
 import L from "leaflet";
 import { MapContainer, TileLayer, Marker, Popup, Polyline, useMap } from "react-leaflet";
 import "leaflet/dist/leaflet.css";
-=======
-import { createOpenStreetMapDirectionsUrl } from "@/lib/maps";
->>>>>>> Stashed changes
 
 const calculateDistanceKm = (lat1: number, lng1: number, lat2: number, lng2: number) => {
   const toRad = (value: number) => (value * Math.PI) / 180;
@@ -127,12 +123,8 @@ const RouteMap = ({
 
 function Results() {
   const location = useLocation();
-<<<<<<< Updated upstream
   const [result, setResult] = useState<any>(location.state as any);
   const [loading, setLoading] = useState<boolean>(!location.state);
-=======
-  const result = location.state as any;
->>>>>>> Stashed changes
   const [requestStatus, setRequestStatus] = useState<string | null>(null);
   const [requestLoading, setRequestLoading] = useState(false);
   const [isBookingModalOpen, setIsBookingModalOpen] = useState(false);
@@ -274,7 +266,6 @@ function Results() {
       )
     : null;
 
-<<<<<<< Updated upstream
   const hasCombinedRoute = hasTherapistRoute && hasHospitalRoute;
 
   const handleRequestAppointment = (providerType: 'THERAPIST' | 'HOSPITAL') => {
@@ -296,31 +287,6 @@ function Results() {
     notes: string;
     slotId: number | null;
   }) => {
-=======
-  const therapistRouteUrl = hasTherapistRoute
-    ? createOpenStreetMapDirectionsUrl([
-        { lat: result.patientLatitude, lng: result.patientLongitude },
-        { lat: result.therapistLatitude, lng: result.therapistLongitude },
-      ])
-    : "";
-
-  const hospitalRouteUrl = hasHospitalRoute
-    ? createOpenStreetMapDirectionsUrl([
-        { lat: result.patientLatitude, lng: result.patientLongitude },
-        { lat: result.hospitalLatitude, lng: result.hospitalLongitude },
-      ])
-    : "";
-
-  const combinedRouteUrl = hasTherapistRoute && hasHospitalRoute
-    ? createOpenStreetMapDirectionsUrl([
-        { lat: result.patientLatitude, lng: result.patientLongitude },
-        { lat: result.therapistLatitude, lng: result.therapistLongitude },
-        { lat: result.hospitalLatitude, lng: result.hospitalLongitude },
-      ])
-    : "";
-
-  const handleRequestAppointment = async () => {
->>>>>>> Stashed changes
     if (!result) return;
     const patientEmail = localStorage.getItem("userEmail");
     if (!patientEmail) {
@@ -619,7 +585,6 @@ function Results() {
                         <div className="bg-gradient-to-r from-green-500/20 to-purple-500/20 p-3 border-b border-white/10">
                           <p className="text-sm font-semibold text-white">Combined Route: Patient → Hospital → Specialist</p>
                         </div>
-<<<<<<< Updated upstream
                         <RouteMap
                           patientCoords={[result.patientLatitude, result.patientLongitude]}
                           therapistCoords={[therapistLatitude, therapistLongitude]}
@@ -629,19 +594,6 @@ function Results() {
                           patientName={result.location || "You"}
                           height="320px"
                         />
-=======
-                        <div className="p-5">
-                          <p className="text-sm text-slate-300">View this route using OpenStreetMap directions.</p>
-                          <a
-                            href={combinedRouteUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="mt-4 inline-flex rounded-xl bg-green-600 px-4 py-2 font-semibold text-white hover:bg-green-500"
-                          >
-                            Open combined route
-                          </a>
-                        </div>
->>>>>>> Stashed changes
                       </div>
                     )}
 
@@ -653,7 +605,6 @@ function Results() {
                             <div className="bg-gradient-to-r from-green-500/20 p-3 border-b border-green-500/20">
                               <p className="text-sm font-semibold text-green-200">Route to Specialist</p>
                             </div>
-<<<<<<< Updated upstream
                             <RouteMap
                               patientCoords={[result.patientLatitude, result.patientLongitude]}
                               therapistCoords={[therapistLatitude, therapistLongitude]}
@@ -661,19 +612,6 @@ function Results() {
                               patientName={result.location || "You"}
                               height="256px"
                             />
-=======
-                            <div className="p-5">
-                              <p className="text-sm text-slate-300">View this route using OpenStreetMap directions.</p>
-                              <a
-                                href={therapistRouteUrl}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="mt-4 inline-flex rounded-xl bg-green-600 px-4 py-2 font-semibold text-white hover:bg-green-500"
-                              >
-                                Open specialist route
-                              </a>
-                            </div>
->>>>>>> Stashed changes
                           </div>
                         )}
 
@@ -682,7 +620,6 @@ function Results() {
                             <div className="bg-gradient-to-r from-purple-500/20 p-3 border-b border-purple-500/20">
                               <p className="text-sm font-semibold text-purple-200">Route to Hospital</p>
                             </div>
-<<<<<<< Updated upstream
                             <RouteMap
                               patientCoords={[result.patientLatitude, result.patientLongitude]}
                               hospitalCoords={[hospitalLatitude, hospitalLongitude]}
@@ -690,19 +627,6 @@ function Results() {
                               patientName={result.location || "You"}
                               height="256px"
                             />
-=======
-                            <div className="p-5">
-                              <p className="text-sm text-slate-300">View this route using OpenStreetMap directions.</p>
-                              <a
-                                href={hospitalRouteUrl}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="mt-4 inline-flex rounded-xl bg-purple-600 px-4 py-2 font-semibold text-white hover:bg-purple-500"
-                              >
-                                Open hospital route
-                              </a>
-                            </div>
->>>>>>> Stashed changes
                           </div>
                         )}
                       </div>
@@ -711,11 +635,7 @@ function Results() {
                     {/* No Route Available */}
                     {!hasTherapistRoute && !hasHospitalRoute && (
                       <div className="p-8 text-center text-sm text-slate-300 bg-slate-800/50 rounded-3xl">
-<<<<<<< Updated upstream
                         No route coordinates available to display maps.
-=======
-                        Route directions are unavailable until patient and provider coordinates are available.
->>>>>>> Stashed changes
                       </div>
                     )}
                   </div>
