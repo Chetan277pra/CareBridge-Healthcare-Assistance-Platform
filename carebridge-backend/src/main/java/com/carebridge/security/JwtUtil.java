@@ -26,9 +26,10 @@ public class JwtUtil {
     // ==============================
     // ✅ Generate JWT
     // ==============================
-    public String generateToken(String username) {
+    public String generateToken(String username, String role) {
         return Jwts.builder()
                 .subject(username) // 👈 who is the user
+                .claim("role", role)
                 .issuedAt(new Date())
                 .expiration(new Date(System.currentTimeMillis() + JWT_EXPIRATION))
                 .signWith(getSigningKey())
